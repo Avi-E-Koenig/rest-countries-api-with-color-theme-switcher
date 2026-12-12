@@ -1,0 +1,23 @@
+.not-found {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  padding-block: 4rem;
+  text-align: center;
+}
+
+.not-found__title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.375;
+}
+
+.not-found__link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.not-found__link:hover {
+  text-decoration-thickness: 2px;
+}

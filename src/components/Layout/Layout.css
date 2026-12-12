@@ -1,5 +1,5 @@
 .layout__main {
-  padding-block: 24px 64px;
+  padding-bottom: 64px;
 }
 
 .layout__message {
@@ -21,10 +21,4 @@
 
 .layout__retry:hover {
   box-shadow: var(--shadow-raised);
-}
-
-@media (width >= 48em) {
-  .layout__main {
-    padding-top: 48px;
-  }
 }
