@@ -159,6 +159,7 @@ const results = filterCountries(countries, search, region);
 - Pixel comparison with the twelve Figma frames, fed with the design's sample countries: 0.8% to 3.7% of pixels differ, mostly text anti-aliasing and newer flag artwork.
 - axe-core: no violations on the live site at 375px and 1440px in both themes, for the list, the open filter, no results, a country, a country with missing data, and the not-found page.
 - Chromium, Firefox and WebKit on the live site: keyboard order, fast typing, choosing a region by keyboard, scroll and focus after Back, reloading a country page, the stored theme, and retrying after a failed request.
+- A scripted run with the Orca screen reader (Linux, Chromium) through search, filter, a country page and Back, checking what it says at each step. It found that Orca never spoke the result count inside `role="status"`; a plain `aria-live` region fixed that.
 - No sideways scrolling from 320px to 1920px, also with 200% text.
 - Lighthouse on the live site: performance 93 to 95 on mobile and 100 on desktop; accessibility, best practices and SEO 100.
 
