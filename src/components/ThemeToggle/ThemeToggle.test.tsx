@@ -25,7 +25,9 @@ test('switches the theme and remembers the choice', async () => {
 
 test('follows the system theme, live, until a choice is made', async () => {
   render(<ThemeToggle />);
+  expect(screen.getByRole('button', { name: 'Dark Mode' })).toBeInTheDocument();
   act(() => setSystemTheme('dark'));
+  expect(screen.getByRole('button', { name: 'Light Mode' })).toBeInTheDocument();
   await userEvent.click(screen.getByRole('button', { name: 'Light Mode' }));
 
   act(() => setSystemTheme('light'));
