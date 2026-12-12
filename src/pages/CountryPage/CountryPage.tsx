@@ -24,7 +24,12 @@ function CountryDetails({ country }: { country: Country }) {
       <BackButton />
       <article className="country__content">
         <div className="country__flag-frame">
-          <img className="country__flag" src={country.flags.svg} alt={`Flag of ${country.name}`} />
+          <img
+            className="country__flag"
+            src={country.flags.svg}
+            alt={`Flag of ${country.name}`}
+            fetchPriority="high"
+          />
         </div>
         <div className="country__details">
           <h1 className="country__name" tabIndex={-1}>

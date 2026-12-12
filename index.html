@@ -22,6 +22,9 @@
       type="font/woff2"
       crossorigin
     />
+    <!-- Every page needs the data: fetch it alongside the script, not after it -->
+    <link rel="preload" href="/data.json" as="fetch" crossorigin />
+    <link rel="preconnect" href="https://flagcdn.com" />
     <title>Where in the world?</title>
   </head>
   <body>
