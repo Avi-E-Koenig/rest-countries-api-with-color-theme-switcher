@@ -5,6 +5,7 @@
 
   --color-page: light-dark(#fcfcfc, #202c36);
   --color-surface: light-dark(#fff, #2b3844);
+  --color-highlight: light-dark(#eef0f1, #202c36);
   --color-text: light-dark(#111517, #fff);
 
   /* The design's #808080 is 3.95:1 on white; #757575 is the lightest grey that passes AA (4.6:1) */

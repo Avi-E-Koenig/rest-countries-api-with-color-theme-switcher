@@ -69,3 +69,29 @@ test('says so when nothing matches', async () => {
   expect(await screen.findByText(/No countries match/)).toBeInTheDocument();
   expect(screen.getByRole('status')).toHaveTextContent('0 countries');
 });
+
+test('choosing a region narrows the list and the URL, keeping the search', async () => {
+  const router = renderApp('/?search=b');
+  await userEvent.click(await screen.findByRole('combobox', { name: 'Filter by region' }));
+  await userEvent.click(screen.getByRole('option', { name: 'America' }));
+
+  expect(await cardNames()).toEqual(['Brazil']);
+  expect(router.state.location.search).toBe('?search=b&region=Americas');
+});
+
+test('"All regions" removes the filter', async () => {
+  const router = renderApp('/?region=Europe');
+  const filter = await screen.findByRole('combobox');
+  expect(filter).toHaveTextContent('Europe');
+
+  await userEvent.click(filter);
+  await userEvent.click(screen.getByRole('option', { name: 'All regions' }));
+  expect(await cardNames()).toHaveLength(countries.length);
+  expect(router.state.location.search).toBe('');
+});
+
+test('ignores a region that does not exist', async () => {
+  renderApp('/?region=Atlantis');
+  expect(await cardNames()).toHaveLength(countries.length);
+  expect(screen.getByRole('combobox')).toHaveTextContent('Filter by Region');
+});

@@ -15,6 +15,15 @@ export interface Country {
   flags: { svg: string; png: string };
 }
 
+/** The design's filter options; `value` is the name data.json uses. */
+export const regions = [
+  { value: 'Africa', label: 'Africa' },
+  { value: 'Americas', label: 'America' },
+  { value: 'Asia', label: 'Asia' },
+  { value: 'Europe', label: 'Europe' },
+  { value: 'Oceania', label: 'Oceania' },
+];
+
 export async function fetchCountries(signal: AbortSignal): Promise<Country[]> {
   const response = await fetch('/data.json', { signal });
   if (!response.ok) throw new Error(`Loading the countries failed: ${response.status}`);
@@ -26,7 +35,10 @@ function fold(text: string) {
   return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 }
 
-export function searchCountries(countries: Country[], query: string): Country[] {
+/** An empty query or region keeps every country. */
+export function filterCountries(countries: Country[], query: string, region: string): Country[] {
   const needle = fold(query.trim());
-  return countries.filter((country) => fold(country.name).includes(needle));
+  return countries.filter(
+    (country) => (!region || country.region === region) && fold(country.name).includes(needle),
+  );
 }

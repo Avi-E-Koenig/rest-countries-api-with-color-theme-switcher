@@ -1,8 +1,9 @@
 import { useCallback } from 'react';
 import { useSearchParams } from 'react-router';
 import CountryCard from '../../components/CountryCard/CountryCard';
+import RegionFilter from '../../components/RegionFilter/RegionFilter';
 import SearchField from '../../components/SearchField/SearchField';
-import { searchCountries } from '../../countries';
+import { filterCountries, regions } from '../../countries';
 import { useCountryList } from '../../hooks/useCountryList';
 import './HomePage.css';
 
@@ -15,7 +16,9 @@ export default function HomePage() {
 
   // The URL is the state: reloading, sharing or coming Back keeps the results.
   const search = params.get('search') ?? '';
-  const results = searchCountries(countries, search);
+  // A region typed into the URL that doesn't exist counts as no filter.
+  const region = regions.find(({ value }) => value === params.get('region'))?.value ?? '';
+  const results = filterCountries(countries, search, region);
 
   const setParam = useCallback(
     (name: string, value: string) => {
@@ -37,15 +40,14 @@ export default function HomePage() {
     <>
       <h1 className="visually-hidden">Countries</h1>
       <div className="home__toolbar" role="search">
-        <div className="home__search">
-          <SearchField value={search} onSearch={handleSearch} />
-        </div>
+        <SearchField value={search} onSearch={handleSearch} />
+        <RegionFilter value={region} onChange={(value) => setParam('region', value)} />
       </div>
       <p className="visually-hidden" role="status">
         {results.length === 1 ? '1 country' : `${results.length} countries`}
       </p>
       {results.length === 0 && (
-        <p className="home__empty">No countries match your search. Try another name.</p>
+        <p className="home__empty">No countries match. Try another name or region.</p>
       )}
       <ul className="home__grid">
         {results.map((country, index) => (

@@ -1,8 +1,9 @@
 import { expect, test } from 'vitest';
-import { searchCountries } from './countries';
+import { filterCountries } from './countries';
 import { countries } from './test/fixtures';
 
-const names = (query: string) => searchCountries(countries, query).map((country) => country.name);
+const names = (query: string, region = '') =>
+  filterCountries(countries, query, region).map((country) => country.name);
 
 test.each([
   ['part of a name', 'bel', ['Belgium']],
@@ -15,5 +16,10 @@ test.each([
 });
 
 test('an empty search keeps every country', () => {
-  expect(searchCountries(countries, ' ')).toEqual(countries);
+  expect(filterCountries(countries, ' ', '')).toEqual(countries);
+});
+
+test('a region keeps its own countries, and combines with a search', () => {
+  expect(names('', 'Americas')).toEqual(['Brazil']);
+  expect(names('b', 'Europe')).toEqual(['Belgium']);
 });
