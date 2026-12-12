@@ -10,10 +10,11 @@
   text-align: center;
 }
 
-/* As many 264px columns as fit; auto-fill keeps a short result list left-aligned in the grid */
+/* As many 264px columns as fit, shrinking only when a single one doesn't;
+   auto-fill keeps a short result list left-aligned in the grid */
 .home__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, 264px);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 264px), 264px));
   gap: 40px;
   justify-content: center;
 }
