@@ -5,6 +5,7 @@ import RegionFilter from '../../components/RegionFilter/RegionFilter';
 import SearchField from '../../components/SearchField/SearchField';
 import { filterCountries, regions } from '../../countries';
 import { useCountryList } from '../../hooks/useCountryList';
+import { usePageTitle } from '../../hooks/usePageTitle';
 import './HomePage.css';
 
 /** Two rows of the desktop grid. */
@@ -13,6 +14,7 @@ const eagerFlags = 8;
 export default function HomePage() {
   const countries = useCountryList();
   const [params, setParams] = useSearchParams();
+  usePageTitle();
 
   // The URL is the state: reloading, sharing or coming Back keeps the results.
   const search = params.get('search') ?? '';
