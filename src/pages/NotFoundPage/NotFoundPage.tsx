@@ -7,7 +7,9 @@ export default function NotFoundPage() {
 
   return (
     <div className="not-found">
-      <h1 className="not-found__title">Page not found</h1>
+      <h1 className="not-found__title" tabIndex={-1}>
+        Page not found
+      </h1>
       <p>There is no country or page at this address.</p>
       <Link className="not-found__link" to="/">
         See all countries

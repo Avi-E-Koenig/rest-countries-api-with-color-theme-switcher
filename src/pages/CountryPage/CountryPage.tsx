@@ -27,7 +27,9 @@ function CountryDetails({ country }: { country: Country }) {
           <img className="country__flag" src={country.flags.svg} alt={`Flag of ${country.name}`} />
         </div>
         <div className="country__details">
-          <h1 className="country__name">{country.name}</h1>
+          <h1 className="country__name" tabIndex={-1}>
+            {country.name}
+          </h1>
           <CountryFacts country={country} />
           <BorderCountries country={country} />
         </div>

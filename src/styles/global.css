@@ -102,6 +102,11 @@ button {
   outline-offset: 2px;
 }
 
+/* Headings only receive focus from code, after a page change */
+h1:focus-visible {
+  outline: none;
+}
+
 /* Nepal's flag is not a rectangle: cropping it to a frame would cut off its points */
 img[src*='/np.'] {
   object-fit: contain;

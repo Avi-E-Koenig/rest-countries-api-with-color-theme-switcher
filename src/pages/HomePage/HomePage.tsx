@@ -40,7 +40,9 @@ export default function HomePage() {
 
   return (
     <>
-      <h1 className="visually-hidden">Countries</h1>
+      <h1 className="visually-hidden" tabIndex={-1}>
+        Countries
+      </h1>
       <div className="home__toolbar" role="search">
         <SearchField value={search} onSearch={handleSearch} />
         <RegionFilter value={region} onChange={(value) => setParam('region', value)} />
