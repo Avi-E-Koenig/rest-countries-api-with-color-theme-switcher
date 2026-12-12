@@ -1,170 +1,181 @@
-# Frontend Mentor - REST Countries API with color theme switcher
+# Frontend Mentor - REST Countries API with color theme switcher solution
 
-![Design preview for the REST Countries API with color theme switcher coding challenge](preview.jpg)
+This is a solution to the [REST Countries API with color theme switcher challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/rest-countries-api-with-color-theme-switcher-5cacc469fec04111f7b848ca). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
-## Welcome! 👋
+## Table of contents
 
-Thanks for checking out this front-end coding challenge.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshot](#screenshot)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [Running it locally](#running-it-locally)
+  - [Component breakdown](#component-breakdown)
+  - [Where the state lives](#where-the-state-lives)
+  - [Routing and hosting](#routing-and-hosting)
+  - [How the CSS is organised](#how-the-css-is-organised)
+  - [Keyboard and screen reader behaviour](#keyboard-and-screen-reader-behaviour)
+  - [Where I changed the design](#where-i-changed-the-design)
+  - [What tripped me up](#what-tripped-me-up)
+  - [What I learned](#what-i-learned)
+  - [Checks](#checks)
+  - [Continued development](#continued-development)
+  - [AI Collaboration](#ai-collaboration)
+- [Author](#author)
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+## Overview
 
-**To do this challenge, you need a good understanding of HTML, CSS, and JavaScript.**
+A browser for 250 countries: search by name, filter by region, open a country for its details, and walk from neighbour to neighbour, in a light or dark theme. Built in React as the fourth project of Frontend Mentor's JavaScript frameworks and libraries path, the one about routing. The search and the region live in the URL, so a reload, a shared link or Back always shows the same list.
 
-## ⚠️ Please note: this challenge no longer uses a live API
+### The challenge
 
-This challenge was originally built around the [REST Countries API](https://restcountries.com). That API has since moved to a paid, account-based service, so its old free endpoints no longer return data. To keep this challenge free and working out of the box, we've included all the country data in a `data.json` file for you to use instead.
-
-You'll still practice the skills this challenge is all about: requesting data, waiting for the response, looping through it, searching, filtering, and rendering it to the page. Working with a local JSON file is very close to working with an API. You fetch the data, handle the response, and shape it into your UI. The main difference is that there's no third-party server in the mix, so you don't need an API key and you won't get blocked by the API going down mid-build.
-
-If you'd like to practice calling a real endpoint, you can host `data.json` yourself (for example, on GitHub Pages) and fetch it over the network. That gives you the same request-and-response flow against a URL you control.
-
-## The challenge
-
-Your challenge is to use the country data in `data.json` to build out the application and get it looking as close to the design as possible.
-
-You can use any JavaScript framework/library on the front-end such as [React](https://react.dev) or [Vue](https://vuejs.org). You also have complete control over which packages you use to do things like fetch the data or style your project.
-
-Your users should be able to:
+Users should be able to:
 
 - See all countries from the data on the homepage
 - Search for a country using an `input` field
 - Filter countries by region
 - Click on a country to see more detailed information on a separate page
 - Click through to the border countries on the detail page
-- Toggle the color scheme between light and dark mode *(optional)*
+- Toggle the color scheme between light and dark mode
 
-## The data
+### Screenshot
 
-All 250 countries live in the `data.json` file as an array of country objects. Each object holds everything you need for both the homepage cards and the detail pages.
+![The homepage at 1440px in the light theme: a search field, the open "Filter by Region" list with Africa, America, Asia, Europe and Oceania, and a four-column grid of country cards with flag, population, region and capital](./screenshots/desktop.jpg)
 
-Here's a trimmed example of a single country object, showing the fields the design uses:
+<img src="./screenshots/mobile.jpg" alt="Belgium's page on a 375px phone in the dark theme: a Back button, the flag, the country's facts in one column and links to its border countries" width="375">
 
-```json
-{
-  "name": "Germany",
-  "nativeName": "Deutschland",
-  "capital": "Berlin",
-  "region": "Europe",
-  "subregion": "Western Europe",
-  "population": 83516593,
-  "topLevelDomain": [".de"],
-  "currencies": [{ "code": "EUR", "name": "Euro", "symbol": "€" }],
-  "languages": [{ "iso639_1": "de", "iso639_2": "deu", "name": "German", "nativeName": "Deutsch" }],
-  "borders": ["AUT", "BEL", "CZE", "DNK", "FRA", "LUX", "NLD", "POL", "CHE"],
-  "alpha3Code": "DEU",
-  "flags": {
-    "svg": "https://flagcdn.com/de.svg",
-    "png": "https://flagcdn.com/w320/de.png"
-  }
-}
+### Links
+
+- Solution URL: [My Frontend Mentor solutions](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
+- Repository URL: [github.com/Avi-E-Koenig/rest-countries-api-with-color-theme-switcher](https://github.com/Avi-E-Koenig/rest-countries-api-with-color-theme-switcher)
+- Live Site URL: [rest-countries-api-with-color-theme-nu.vercel.app](https://rest-countries-api-with-color-theme-nu.vercel.app/)
+
+## My process
+
+Colours, type, spacing and icons come from the Figma file. The build was pixel-compared with its twelve frames: both pages, both themes, at 375px, 768px and 1440px.
+
+### Built with
+
+- React 19 and TypeScript (strict), built with Vite
+- React Router 8, the only runtime dependency besides React and the font
+- Plain CSS: one stylesheet imported per component, BEM class names, design tokens as custom properties, `light-dark()` for the themes
+- Vitest and Testing Library (51 tests, most of them through the real routes)
+- oxlint, Stylelint (standard config) and Prettier
+- Nunito Sans, self-hosted through Fontsource as a variable font
+- Vercel
+
+### Running it locally
+
+```bash
+npm ci
+npm run dev      # Vite dev server
+npm test         # Vitest
+npm run build    # tsc -b, then vite build into dist/
 ```
 
-Each object includes some extra fields too (such as `alpha2Code`, `callingCodes`, `area`, and `timezones`), so feel free to explore the file and use whatever you need.
+### Component breakdown
 
-### Fields used in the design
+```text
+Layout                     fetches the data once; loading, error + retry; focus and scroll on navigation
+├─ Header                  site title
+│  └─ ThemeToggle
+└─ <Outlet>                the pages, which receive the loaded countries
+   ├─ HomePage             reads and writes ?search= and ?region=
+   │  ├─ SearchField
+   │  ├─ RegionFilter      the custom listbox
+   │  └─ CountryCard ×n
+   ├─ CountryPage          /country/:code
+   │  ├─ BackButton
+   │  ├─ CountryFacts
+   │  └─ BorderCountries
+   └─ NotFoundPage         unknown paths and unknown country codes
+```
 
-| Property | Type | Description |
-| --- | --- | --- |
-| `name` | string | The country's common name, shown on the cards and detail page |
-| `nativeName` | string | The country's name in its native language, shown on the detail page |
-| `flags` | object | Flag image URLs in `svg` and `png` formats (served by [flagcdn.com](https://flagcdn.com)) |
-| `population` | number | Total population, used on the cards and detail page |
-| `region` | string | The region the country belongs to, used by the region filter |
-| `subregion` | string | The more specific subregion, shown on the detail page |
-| `capital` | string | The capital city |
-| `topLevelDomain` | array | The country's top-level domain(s), for example `[".de"]` |
-| `currencies` | array | Currency objects, each with a `code`, `name`, and `symbol` |
-| `languages` | array | Language objects, each with the language `name` and its codes |
-| `borders` | array | The `alpha3Code`s of bordering countries, used to link between detail pages |
-| `alpha3Code` | string | The country's three-letter code, used to match `borders` back to countries |
+- `Fact` is one "Label: value" line of a description list, shared by the cards and the country page.
+- The parts worth reusing are hooks: [`useCountries`](./src/hooks/useCountries.ts) (the request), [`useTheme`](./src/hooks/useTheme.ts), [`useFocusOnNavigation`](./src/hooks/useFocusOnNavigation.ts). The filtering is a pure function in [`src/countries.ts`](./src/countries.ts).
 
-A few small territories have empty or zero values for fields like `capital` or `borders`, so it's worth handling those gracefully in your UI.
+### Where the state lives
 
-### A note about the data
+| State             | Lives in                            | Why                                                                          |
+| ----------------- | ----------------------------------- | ---------------------------------------------------------------------------- |
+| Countries         | `Layout`, passed through the outlet | one request for the whole visit; two pages don't need a context of their own |
+| Search and region | the URL                             | survives a reload, can be shared, and Back restores it without extra code    |
+| Text being typed  | `SearchField`                       | the URL follows after a 200ms pause                                          |
+| Theme             | `useTheme` + `localStorage`         | the system setting decides until the visitor picks one                       |
 
-The country data is a point-in-time snapshot rather than a live feed, with population figures reflecting 2024 estimates. That means the numbers won't always match other sources exactly, which is completely fine for this challenge. The flag images are served by [flagcdn.com](https://flagcdn.com), a free flag CDN, so they'll load over the network while everything else comes from your local `data.json`.
+The request is one value with three shapes (`loading`, `error`, `ready` with the countries), so "loaded but also failed" can't be expressed.
 
-### Want some support on the challenge?
+### Routing and hosting
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+- **Real URLs** such as `/country/BEL`, using the same `alpha3Code` the data uses for borders. Lower case works too.
+- **A host that knows about the routes.** With client-side routing the server has no file for `/country/BEL`, so [`vercel.json`](./vercel.json) answers every path with `index.html`. GitHub Pages can't do that without a 404 workaround, which is why this project isn't there.
+- **The app has to own "not found"**, since the server no longer can: unknown paths and unknown codes get their own page.
+- **Filtering replaces the history entry** instead of adding one, so Back leaves the list rather than undoing letters.
 
-## Where to find everything
+### How the CSS is organised
 
-Your task is to build out the project to the designs inside the `/design` folder.
+- [`src/styles/global.css`](./src/styles/global.css) holds the tokens, a small reset and the focus ring. Each component imports its own stylesheet, named with BEM after the component.
+- **Both themes are one set of tokens.** `--color-surface: light-dark(#fff, #2b3844)` picks a side from `color-scheme`, so no component has a dark variant.
+- **No flash of the wrong theme:** with no stored choice, CSS follows the system on its own. A stored choice is applied by a short inline script before the first paint.
+- Mobile first, with breakpoints at 48em, 64em and 80em. The card grid needs no breakpoints for its columns: `repeat(auto-fill, 264px)`.
 
-In this challenge, you will find mobile and desktop designs in light and dark mode color schemes for both pages.
+### Keyboard and screen reader behaviour
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`.
+- **The region filter** follows the ARIA [select-only combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-select-only/) pattern: arrows, Home, End, first letters, Enter or Space to choose, Escape to close. One deliberate difference: Tab closes the list _without_ choosing, so tabbing past it never filters by accident.
+- **Each card is one tab stop.** The country name is the link, and its `::after` covers the card.
+- **Focus follows navigation.** A new page gets focus on its heading. Back returns focus to the card or border link that was followed, so nobody starts again at the top of 250 cards.
+- **The number of results is announced** politely as the list changes, and every page sets its own title.
 
-If you would like the Figma design file to inspect the design in more detail, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+### Where I changed the design
 
-The country data comes from the `data.json` file in the root of this starter code, and the flag images load from [flagcdn.com](https://flagcdn.com). You can use an icon font library for the icons.
+- **Search placeholder and icon (light theme):** the design's `#808080` is 3.95:1 on white. `#757575` is 4.6:1 and passes WCAG AA.
+- **"All regions"** is added to the filter's list once a region is chosen; the design has no way back to the full list.
+- **Wide flags aren't cropped** on the country page. They keep their shape inside the design's frame. Nepal's flag, which isn't a rectangle, is never cropped.
+- **The order is the data's** (alphabetical); the design starts with Germany and the United States. Figures differ too, because the supplied data is newer.
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+### What tripped me up
 
-## Using AI coding assistants
+**China pushed the page 280px too wide.** The design shows three border countries. China has sixteen, and at 1024px their row refused to wrap because `560fr 598fr` grid columns don't shrink below their content. `minmax(0, 560fr) minmax(0, 598fr)` fixed it. I only saw it because I tested the records with the longest names and the most borders instead of Belgium.
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+**The search field can't simply mirror the URL.** Safari blocks pages that update the URL on every keystroke, so the URL lags behind the typing. If the field then copied the URL back, it would delete the letters typed in between. `SearchField` keeps its own text, remembers what it last sent, and takes over the URL's value only when somebody else changed it (Back, or the site title).
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+**`/robots.txt` was an HTML page.** The rewrite that makes deep links work answers every missing file with the app, and Lighthouse found 34 "errors" in it. A real `robots.txt` solved it.
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+### What I learned
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+**Putting filters in the URL removes code.** There is no "restore the filters" logic anywhere: Back changes the URL, and the list is computed from it.
 
-## Building your project
+```ts
+const search = params.get('search') ?? '';
+const region = regions.find(({ value }) => value === params.get('region'))?.value ?? '';
+const results = filterCountries(countries, search, region);
+```
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+**A client-side page change is silent.** The browser doesn't move focus, reset the scroll position or announce anything, so a single-page app has to do all three itself.
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+### Checks
 
-## Deploying your project
+- Pixel comparison with the twelve Figma frames, fed with the design's sample countries: 0.8% to 3.7% of pixels differ, mostly text anti-aliasing and newer flag artwork.
+- axe-core: no violations on the live site at 375px and 1440px in both themes, for the list, the open filter, no results, a country, a country with missing data, and the not-found page.
+- Chromium, Firefox and WebKit on the live site: keyboard order, fast typing, choosing a region by keyboard, scroll and focus after Back, reloading a country page, the stored theme, and retrying after a failed request.
+- No sideways scrolling from 320px to 1920px, also with 200% text.
+- Lighthouse on the live site: performance 93 to 95 on mobile and 100 on desktop; accessibility, best practices and SEO 100.
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+### Continued development
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+- Ship a smaller data file for the list. The cards use five fields of a 404 KB file (65 KB compressed).
+- Rebuild it with server rendering to compare the first load: today the list appears only after the script and the data arrive.
+- Search alternative names too, so "UK" or "Holland" find their country.
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+### AI Collaboration
 
-## Create a custom `README.md`
+I used [Claude Code](https://claude.com/claude-code) as a pair programmer:
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+- I chose React Router with Vercel, the custom listbox, the component split with the filters in the URL, and following Figma where it differs from the JPGs. Claude imported the Figma file, read the values from it, and drafted the components, styles, tests and this README.
+- Scripted checks compared the build with the Figma frames, ran axe-core, swept the screen sizes, and ran the flows above in three browser engines.
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+## Author
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
-
-## Submitting your solution
-
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
-
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
-
-## Sharing your solution
-
-There are multiple places you can share your solution:
-
-1. Share your solution page in the **#finished-projects** channel of the [community](https://www.frontendmentor.io/community).
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
-
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback.
-
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
-
-## Got feedback for us?
-
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
-
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
-
-**Have fun building!** 🚀
+- Frontend Mentor - [@Avi-E-Koenig](https://www.frontendmentor.io/profile/Avi-E-Koenig)
+- GitHub - [@Avi-E-Koenig](https://github.com/Avi-E-Koenig)
