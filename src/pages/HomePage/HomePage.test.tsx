@@ -39,7 +39,7 @@ test('searching narrows the list, the count and the URL', async () => {
   await userEvent.type(await searchbox(), 'fran');
 
   await waitFor(async () => expect(await cardNames()).toEqual(['France']));
-  expect(screen.getByRole('status')).toHaveTextContent('1 country');
+  expect(screen.getByText('1 country')).toHaveAttribute('aria-live', 'polite');
   expect(router.state.location.search).toBe('?search=fran');
 });
 
@@ -67,7 +67,7 @@ test('the site title resets the field along with the URL', async () => {
 test('says so when nothing matches', async () => {
   renderApp('/?search=zz');
   expect(await screen.findByText(/No countries match/)).toBeInTheDocument();
-  expect(screen.getByRole('status')).toHaveTextContent('0 countries');
+  expect(screen.getByText('0 countries')).toHaveAttribute('aria-live', 'polite');
 });
 
 test('choosing a region narrows the list and the URL, keeping the search', async () => {

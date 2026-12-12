@@ -47,7 +47,8 @@ export default function HomePage() {
         <SearchField value={search} onSearch={handleSearch} />
         <RegionFilter value={region} onChange={(value) => setParam('region', value)} />
       </div>
-      <p className="visually-hidden" role="status">
+      {/* Not role="status": the Orca screen reader ignores text changes in that role */}
+      <p className="visually-hidden" aria-live="polite" aria-atomic="true">
         {results.length === 1 ? '1 country' : `${results.length} countries`}
       </p>
       {results.length === 0 && (
