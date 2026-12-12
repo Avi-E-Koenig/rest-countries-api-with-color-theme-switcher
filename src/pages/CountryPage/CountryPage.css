@@ -26,7 +26,7 @@
   max-height: 100%;
   margin-block: auto;
   border-radius: var(--radius-md);
-  box-shadow: 0 0 14px 4px #00000008;
+  box-shadow: var(--shadow-flag);
   object-fit: cover;
 }
 

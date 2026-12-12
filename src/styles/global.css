@@ -14,6 +14,8 @@
   --shadow-bar: 0 2px 4px #0000000f;
   --shadow-control: 0 2px 9px #0000000d;
   --shadow-card: 0 0 7px #0000001a;
+  --shadow-chip: 0 0 4px #0000001a;
+  --shadow-flag: 0 0 14px 4px #00000008;
   --shadow-raised: 0 4px 16px light-dark(#0003, #0006);
 
   --radius-sm: 2px;
