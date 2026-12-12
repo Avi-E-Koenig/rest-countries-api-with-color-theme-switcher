@@ -26,7 +26,7 @@ This is a solution to the [REST Countries API with color theme switcher challeng
 
 ## Overview
 
-A browser for 250 countries: search by name, filter by region, open a country for its details, and walk from neighbour to neighbour, in a light or dark theme. Built in React as the fourth project of Frontend Mentor's JavaScript frameworks and libraries path, the one about routing. The search and the region live in the URL, so a reload, a shared link or Back always shows the same list.
+A browser for the 250 countries in the challenge's bundled [`data.json`](./public/data.json) (the app calls no live API): search by name, filter by region, open a country for its details, and walk from neighbour to neighbour, in a light or dark theme. Built in React as the fourth project of Frontend Mentor's JavaScript frameworks and libraries path, the one about routing. The search and the region live in the URL, so a reload, a shared link or Back always shows the same list.
 
 ### The challenge
 
@@ -47,7 +47,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [My Frontend Mentor solutions](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
+- Solution URL: [My solution on Frontend Mentor](https://www.frontendmentor.io/solutions/rest-countries-in-react-ts-filters-in-the-url-custom-listbox-HJoP6Nqdd2)
 - Repository URL: [github.com/Avi-E-Koenig/rest-countries-api-with-color-theme-switcher](https://github.com/Avi-E-Koenig/rest-countries-api-with-color-theme-switcher)
 - Live Site URL: [rest-countries-api-with-color-theme-nu.vercel.app](https://rest-countries-api-with-color-theme-nu.vercel.app/)
 
@@ -118,7 +118,7 @@ The request is one value with three shapes (`loading`, `error`, `ready` with the
 - [`src/styles/global.css`](./src/styles/global.css) holds the tokens, a small reset and the focus ring. Each component imports its own stylesheet, named with BEM after the component.
 - **Both themes are one set of tokens.** `--color-surface: light-dark(#fff, #2b3844)` picks a side from `color-scheme`, so no component has a dark variant.
 - **No flash of the wrong theme:** with no stored choice, CSS follows the system on its own. A stored choice is applied by a short inline script before the first paint.
-- Mobile first, with breakpoints at 48em, 64em and 80em. The card grid needs no breakpoints for its columns: `repeat(auto-fill, 264px)`.
+- Mobile first, with breakpoints at 48em, 64em and 80em. The card grid needs no breakpoints for its columns: `repeat(auto-fill, minmax(min(100%, 264px), 264px))`.
 
 ### Keyboard and screen reader behaviour
 
