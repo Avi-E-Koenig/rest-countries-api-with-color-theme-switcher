@@ -1,0 +1,30 @@
+.theme-toggle {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.theme-toggle:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.theme-toggle__icon {
+  width: 16px;
+}
+
+@media (width >= 64em) {
+  .theme-toggle {
+    font-size: 1rem;
+  }
+
+  .theme-toggle__icon {
+    width: 20px;
+  }
+}

@@ -7,6 +7,13 @@
       name="description"
       content="Browse 250 countries: search by name, filter by region and open any country for its details and neighbours. A Frontend Mentor challenge built in React and TypeScript."
     />
+    <script>
+      // Before the first paint, so a stored theme never flashes the other one first (see useTheme.ts)
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme) document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link
       rel="preload"
