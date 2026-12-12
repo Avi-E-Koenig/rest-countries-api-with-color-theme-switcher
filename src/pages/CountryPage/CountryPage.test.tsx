@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { mockCountriesFetch } from '../../test/fixtures';
@@ -29,7 +29,7 @@ test('shows every detail of the country', async () => {
   ]) {
     expect(screen.getByText(`${label}:`).nextElementSibling).toHaveTextContent(value);
   }
-  expect(document.title).toBe('Belgium | Where in the world?');
+  await waitFor(() => expect(document.title).toBe('Belgium | Where in the world?'));
 });
 
 test('fills the gaps in the data with "None"', async () => {
