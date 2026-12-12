@@ -1,0 +1,16 @@
+.country-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  font-size: 0.875rem;
+  line-height: 2rem;
+}
+
+/* Side by side where both columns fit; long values wrap the second one below */
+@media (width >= 48em) {
+  .country-facts {
+    flex-flow: row wrap;
+    justify-content: space-between;
+    font-size: 1rem;
+  }
+}

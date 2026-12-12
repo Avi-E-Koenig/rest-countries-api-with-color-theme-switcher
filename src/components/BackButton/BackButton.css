@@ -1,0 +1,36 @@
+.back-button {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-width: 104px;
+  min-height: 32px;
+  padding: 0 6px 0 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  font-size: 0.875rem;
+  font-weight: 300;
+  transition: box-shadow 0.2s;
+}
+
+.back-button:hover {
+  box-shadow: var(--shadow-raised);
+}
+
+.back-button .arrow-left-icon {
+  width: 17px;
+}
+
+@media (width >= 48em) {
+  .back-button {
+    min-width: 136px;
+    min-height: 40px;
+    font-size: 1rem;
+  }
+
+  .back-button .arrow-left-icon {
+    width: 22px;
+  }
+}

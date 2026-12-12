@@ -1,0 +1,83 @@
+.country {
+  max-width: 570px;
+  margin-inline: auto;
+  padding: 40px 11px 0;
+}
+
+.country__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 48px;
+  margin-top: 64px;
+}
+
+/* Reserves the design's flag area, so nothing moves when the flag arrives */
+.country__flag-frame {
+  position: relative;
+  aspect-ratio: 560 / 401;
+}
+
+/* Wide flags keep their own shape, centred in the frame; only taller ones are cropped to it */
+.country__flag {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  margin-block: auto;
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 14px 4px #00000008;
+  object-fit: cover;
+}
+
+.country__details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  align-content: center;
+}
+
+.country__name {
+  margin-bottom: -16px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.375;
+  overflow-wrap: anywhere;
+}
+
+@media (width >= 48em) {
+  .country {
+    padding-inline: 0;
+  }
+
+  .country__content {
+    gap: 56px;
+    margin-top: 56px;
+  }
+
+  .country__flag {
+    border-radius: var(--radius-lg);
+  }
+
+  .country__details {
+    gap: 24px;
+  }
+
+  .country__name {
+    margin-bottom: 0;
+    font-size: 2rem;
+  }
+}
+
+@media (width >= 64em) {
+  .country {
+    max-width: none;
+    padding-top: 80px;
+  }
+
+  .country__content {
+    grid-template-columns: minmax(0, 560fr) minmax(0, 598fr);
+    gap: clamp(40px, 8.33vw, 120px);
+    margin-top: 80px;
+  }
+}

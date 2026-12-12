@@ -102,6 +102,11 @@ button {
   outline-offset: 2px;
 }
 
+/* Nepal's flag is not a rectangle: cropping it to a frame would cut off its points */
+img[src*='/np.'] {
+  object-fit: contain;
+}
+
 /* Centres page content between the gutters, up to the design's 1280px */
 .container {
   width: min(100% - 2 * var(--gutter), var(--content-width));
