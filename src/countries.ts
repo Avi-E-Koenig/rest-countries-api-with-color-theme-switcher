@@ -20,3 +20,13 @@ export async function fetchCountries(signal: AbortSignal): Promise<Country[]> {
   if (!response.ok) throw new Error(`Loading the countries failed: ${response.status}`);
   return response.json();
 }
+
+/** Lower case without accents, so "aland" finds "Åland" and "reunion" finds "Réunion". */
+function fold(text: string) {
+  return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+}
+
+export function searchCountries(countries: Country[], query: string): Country[] {
+  const needle = fold(query.trim());
+  return countries.filter((country) => fold(country.name).includes(needle));
+}

@@ -1,3 +1,15 @@
+.home__toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  margin-bottom: 32px;
+}
+
+.home__empty {
+  padding-block: 2rem;
+  text-align: center;
+}
+
 /* As many 264px columns as fit; auto-fill keeps a short result list left-aligned in the grid */
 .home__grid {
   display: grid;
@@ -7,6 +19,13 @@
 }
 
 @media (width >= 48em) {
+  .home__toolbar {
+    grid-template-columns: minmax(0, 480px) 200px;
+    gap: 8px;
+    justify-content: space-between;
+    margin-bottom: 48px;
+  }
+
   .home__grid {
     gap: 72px;
   }

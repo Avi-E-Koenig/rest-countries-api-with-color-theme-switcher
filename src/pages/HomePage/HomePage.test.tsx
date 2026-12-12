@@ -1,4 +1,5 @@
-import { screen, within } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { countries, mockCountriesFetch } from '../../test/fixtures';
 import { renderApp } from '../../test/renderApp';
@@ -29,4 +30,42 @@ test('a country without a capital says "None"', async () => {
   renderApp();
   const card = (await screen.findByRole('heading', { name: 'Antarctica' })).closest('article')!;
   expect(card).toHaveTextContent('Capital: None');
+});
+
+const searchbox = () => screen.findByRole('searchbox', { name: 'Search for a country' });
+
+test('searching narrows the list, the count and the URL', async () => {
+  const router = renderApp();
+  await userEvent.type(await searchbox(), 'fran');
+
+  await waitFor(async () => expect(await cardNames()).toEqual(['France']));
+  expect(screen.getByRole('status')).toHaveTextContent('1 country');
+  expect(router.state.location.search).toBe('?search=fran');
+});
+
+test('clearing the search shows every country and a clean URL', async () => {
+  const router = renderApp('/?search=fran');
+  await userEvent.clear(await searchbox());
+
+  await waitFor(async () => expect(await cardNames()).toHaveLength(countries.length));
+  expect(router.state.location.search).toBe('');
+});
+
+test('a search in the URL fills the field and filters the list', async () => {
+  renderApp('/?search=aland');
+  expect(await searchbox()).toHaveValue('aland');
+  expect(await cardNames()).toEqual(['Åland Islands']);
+});
+
+test('the site title resets the field along with the URL', async () => {
+  renderApp('/?search=fran');
+  await searchbox();
+  await userEvent.click(screen.getByRole('link', { name: 'Where in the world?' }));
+  expect(await searchbox()).toHaveValue('');
+});
+
+test('says so when nothing matches', async () => {
+  renderApp('/?search=zz');
+  expect(await screen.findByText(/No countries match/)).toBeInTheDocument();
+  expect(screen.getByRole('status')).toHaveTextContent('0 countries');
 });
