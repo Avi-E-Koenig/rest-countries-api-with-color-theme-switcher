@@ -23,7 +23,8 @@ test('reports a failed response, then loads on retry', async () => {
 
   act(() => result.current.retry());
   expect(result.current.state.status).toBe('loading');
-  await waitFor(() => expect(result.current.state.status).toBe('ready'));
+  await waitFor(() => expect(result.current.state).toEqual({ status: 'ready', countries }));
+  expect(fetchMock).toHaveBeenCalledTimes(2);
 });
 
 test('treats a body that is not JSON as a failure', async () => {
