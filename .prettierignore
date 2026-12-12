@@ -1,0 +1,9 @@
+dist
+node_modules
+figma
+package-lock.json
+# Frontend Mentor starter files, kept as provided
+AGENTS.md
+README-template.md
+style-guide.md
+public/data.json
