@@ -1,0 +1,30 @@
+.layout__main {
+  padding-block: 24px 64px;
+}
+
+.layout__message {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  padding-block: 4rem;
+  text-align: center;
+}
+
+.layout__retry {
+  padding: 0.5rem 1.5rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.2s;
+}
+
+.layout__retry:hover {
+  box-shadow: var(--shadow-raised);
+}
+
+@media (width >= 48em) {
+  .layout__main {
+    padding-top: 48px;
+  }
+}

@@ -1,0 +1,30 @@
+.header {
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-bar);
+}
+
+.header__content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 80px;
+}
+
+.header__title {
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+
+.header__title:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@media (width >= 64em) {
+  .header__title {
+    font-size: 1.5rem;
+    line-height: 1.375;
+  }
+}

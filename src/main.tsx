@@ -1,10 +1,15 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { createBrowserRouter } from 'react-router';
+import { RouterProvider } from 'react-router/dom';
 import '@fontsource-variable/nunito-sans/wght.css';
 import './styles/global.css';
+import { routes } from './routes';
+
+const router = createBrowserRouter(routes);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <h1>Where in the world?</h1>
+    <RouterProvider router={router} />
   </StrictMode>,
 );
