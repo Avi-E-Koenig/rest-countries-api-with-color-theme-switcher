@@ -1,0 +1,12 @@
+.fact__label,
+.fact__value {
+  display: inline;
+}
+
+.fact__label {
+  font-weight: 600;
+}
+
+.fact__value {
+  font-weight: 300;
+}
