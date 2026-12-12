@@ -1,0 +1,65 @@
+.borders {
+  display: grid;
+  gap: 16px;
+}
+
+.borders__title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.borders__none {
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+.borders__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.borders__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 96px;
+  min-height: 28px;
+  padding: 4px 9px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  box-shadow: 0 0 4px #0000001a;
+  font-size: 0.75rem;
+  font-weight: 300;
+  line-height: 1.25rem;
+  text-align: center;
+  transition: box-shadow 0.2s;
+}
+
+.borders__link:hover {
+  box-shadow: var(--shadow-raised);
+}
+
+@media (width >= 48em) {
+  .borders {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+  }
+
+  /* Centres the label on the first row of links */
+  .borders__title,
+  .borders__none {
+    padding-block: 2px;
+  }
+
+  .borders__link {
+    font-size: 0.875rem;
+  }
+}
+
+@media (width >= 64em) {
+  .borders {
+    margin-top: 40px;
+  }
+}

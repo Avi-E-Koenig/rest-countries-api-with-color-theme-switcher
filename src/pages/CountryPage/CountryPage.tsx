@@ -1,5 +1,6 @@
 import { useParams } from 'react-router';
 import BackButton from '../../components/BackButton/BackButton';
+import BorderCountries from '../../components/BorderCountries/BorderCountries';
 import CountryFacts from '../../components/CountryFacts/CountryFacts';
 import type { Country } from '../../countries';
 import { useCountryList } from '../../hooks/useCountryList';
@@ -28,6 +29,7 @@ function CountryDetails({ country }: { country: Country }) {
         <div className="country__details">
           <h1 className="country__name">{country.name}</h1>
           <CountryFacts country={country} />
+          <BorderCountries country={country} />
         </div>
       </article>
     </div>

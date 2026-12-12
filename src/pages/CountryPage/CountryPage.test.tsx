@@ -66,3 +66,17 @@ test('Back goes home when the country was opened directly', async () => {
   expect(await heading('Countries')).toBeInTheDocument();
   expect(router.state.location.pathname).toBe('/');
 });
+
+test('border countries link to their own pages', async () => {
+  const router = renderApp('/country/BEL');
+  await userEvent.click(await screen.findByRole('link', { name: 'France' }));
+
+  expect(await heading('France')).toBeInTheDocument();
+  expect(router.state.location.pathname).toBe('/country/FRA');
+});
+
+test('a country without neighbours says "None"', async () => {
+  renderApp('/country/BRA');
+  const title = await screen.findByRole('heading', { name: 'Border Countries:' });
+  expect(title.nextElementSibling).toHaveTextContent('None');
+});
